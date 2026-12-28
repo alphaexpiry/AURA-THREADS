@@ -1,0 +1,553 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0d0d0d; /* Deep dark background */
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+/* ============================
+   Header (Brand Logo)
+   ============================ */
+header {
+    background: #000000;
+    padding: 9px 20px;
+    text-align: center;
+    border-bottom: 2px solid #ff2a2a; /* Stylish red line */
+}
+
+header h1 {
+    font-size: 30px;
+    letter-spacing: 10px;
+    font-weight: 900;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 42, 42, 0.5);
+}
+
+header p {
+    font-size: 12px;
+    color: #ff2a2a;
+    letter-spacing: 3px;
+    margin-top: 5px;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+/* ============================
+   Hero Banner Container
+   ============================ */
+.hero-slider {
+    position: relative;
+    width: 70%;
+    height: 355px;
+    overflow: hidden;
+    background: #000;   
+    border-bottom: 3px solid #ff2a2a;
+    border-left: 3px solid #ff2a2a;
+    border-right: 3px solid #ff2a2a;
+    margin: 0 auto;
+}
+
+.slides {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    animation: slideAnimation 12s infinite ease-in-out;
+}
+
+.slide {
+    position: relative;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(90deg, #111 0%, #222 50%, #111 100%);
+}
+
+/* Desktop par bhi full width */
+.slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border: none;
+    box-shadow: none;
+}
+
+/* Hero Text Overlay */
+.hero-text {
+    position: absolute;
+    bottom: 0px;
+    left: 0%;
+    background: rgba(0, 0, 0, 0.85);
+    border-left: 5px solid #ff2a2a;
+    padding: 15px 25px;
+    border-radius: 0 8px 8px 0;
+    z-index: 2;
+    backdrop-filter: blur(5px);
+}
+
+.hero-text h2 {
+    font-size: 28px;
+    color: #fff;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero-text p {
+    font-size: 14px;
+    color: #aaa;
+}
+
+@keyframes slideAnimation {
+    0%, 42% { transform: translateX(0); }
+    50%, 92% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+
+/* ============================
+   Products Section
+   ============================ */
+.products {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.products h2 {
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 40px;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    position: relative;
+}
+
+/* Heading ke neeche red line */
+.products h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: #ff2a2a;
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+}
+
+/* Product Card - Dark Premium */
+.card {
+    background: #161616;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 15px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #ff2a2a;
+    box-shadow: 0 10px 25px rgba(255, 42, 42, 0.2); /* Red glow on hover */
+}
+
+.card img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.03);
+}
+
+.card h3 {
+    font-size: 15px;
+    color: #fff;
+    margin: 15px 0 8px;
+    font-weight: 600;
+    min-height: 40px; /* 2 lines ki jagah fix */
+    display: -webkit-box;
+    line-clamp: 2;
+    -webkit-line-clamp: 2; /* Max 2 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.3;
+}
+
+.card p {
+    font-size: 20px;
+    color: #ff2a2a; /* Red price tag */
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+/* Buy/View Button */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #ff2a2a 0%, #b30000 100%);
+    color: #fff;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #fff;
+    color: #000;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+}
+
+/* ============================
+   Footer
+   ============================ */
+footer {
+    background: #050505;
+    border-top: 2px solid #ff2a2a;
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+footer p {
+    color: #888;
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.whatsapp-btn {
+    display: inline-block;
+    margin: 15px 0;
+    background: #25D366;
+    color: #000;
+    padding: 12px 30px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.whatsapp-btn:hover {
+    background: #1ebe5d;
+    box-shadow: 0 0 15px #25D366;
+}
+
+/* Made by Credit */
+.credit {
+    margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #222;
+    font-size: 13px;
+    color: #ff2a2a;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+/* ============================
+   Mobile Responsive (Fixed)
+   ============================ */
+@media (max-width: 768px) {
+
+    /* 1. Header mobile par thoda chhota */
+    header {
+        padding: 15px 10px;
+    }
+    header h1 {
+        font-size: 22px;
+        letter-spacing: 3px;
+    }
+    header p {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    /* 2. Banner mobile par full-width aur sahi height */
+    .hero-slider {
+        width: 95%;
+        height: 180px;
+    }
+
+    .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 25%; /* Models ka sar safe rahe */
+        border: none;
+        box-shadow: none;
+    }
+
+    /* 3. Text box mobile par chhota aur sahi jagah */
+    .hero-text {
+        bottom: 0px;
+        left: 0px;
+        top: auto; /* Pehle top: 15px tha, isay reset karein */
+        padding: 10px 14px;
+        max-width: 190px;
+        border-left: 4px solid #ff2a2a;
+        border-radius: 0 8px 8px 0;
+    }
+    .hero-text::before {
+        font-size: 8px;
+        letter-spacing: 1px;
+        margin-bottom: 2px;
+    }
+    .hero-text h2 {
+        font-size: 16px;
+        letter-spacing: 0.5px;
+        margin-bottom: 2px;
+    }
+    .hero-text p {
+        font-size: 10px;
+        display: block; /* Pehle display: none tha, isay wapas dikhayein */
+    }
+
+    /* 4. Products section */
+    .products {
+        padding: 30px 12px;
+    }
+    .products h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+    }
+
+    /* 5. Grid: Mobile par 2 columns, cards chhote */
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .card {
+        padding: 10px;
+        border-radius: 8px;
+    }
+    .card img {
+        height: 150px;
+        border-radius: 6px;
+    }
+    .card h3 {
+        font-size: 12px;
+        margin: 8px 0 4px;
+        min-height: 32px;
+        line-height: 1.3;
+    }
+    .card p {
+        font-size: 14px;
+        margin-bottom: 8px;
+    }
+    .btn {
+        padding: 8px;
+        font-size: 10px;
+        letter-spacing: 0.5px;
+    }
+
+    /* 6. Footer */
+    footer {
+        padding: 25px 15px;
+    }
+    footer p {
+        font-size: 12px;
+    }
+    .whatsapp-btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+    .credit {
+        font-size: 11px;
+    }
+}
+
+
+/* ============================
+   Product Detail Page
+   ============================ */
+.top-bar {
+    background: #ff2a2a;
+    color: #fff;
+    text-align: center;
+    padding: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.product-detail {
+    padding: 50px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.detail-container {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+    background: #161616;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.detail-img {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.detail-img img {
+    width: 100%;
+    max-width: 400px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid #2a2a2a;
+    transition: 0.3s;
+}
+
+.detail-img img:hover {
+    border-color: #ff2a2a;
+    transform: scale(1.02);
+}
+
+.detail-info {
+    flex: 1;
+    min-width: 280px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(255, 42, 42, 0.15);
+    color: #ff2a2a;
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    width: fit-content;
+    margin-bottom: 10px;
+}
+
+.detail-info h2 {
+    font-size: 32px;
+    color: #fff;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.price {
+    font-size: 28px;
+    color: #ff2a2a;
+    font-weight: 900;
+    margin-bottom: 15px;
+}
+
+.desc {
+    font-size: 15px;
+    color: #aaa;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.availability {
+    color: #25D366;
+    font-weight: bold;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.whatsapp-order {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    text-align: center;
+    background: #25D366;
+    color: #000;
+    font-weight: 800;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.whatsapp-order:hover {
+    background: #1ebe5d;
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.6);
+    transform: translateY(-2px);
+}
+
+.back-btn {
+    display: inline-block;
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 10px 0;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    color: #ff2a2a;
+    padding-left: 5px;
+}
+
+/* Mobile Responsive for Product Page */
+@media (max-width: 768px) {
+    .detail-container {
+        padding: 20px;
+        gap: 25px;
+    }
+    .detail-info h2 {
+        font-size: 24px;
+    }
+    .price {
+        font-size: 22px;
+    }
+}
+
+.size-selector {
+    margin-bottom: 15px;
+}
+.size-selector label {
+    display: block;
+    color: #ccc;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+.size-selector select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #111;
+    color: #fff;
+    font-size: 14px;
+}
